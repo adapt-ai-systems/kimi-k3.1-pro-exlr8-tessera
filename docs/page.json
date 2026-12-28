@@ -1,0 +1,70 @@
+{
+  "schema": "adapt-ai-systems.recipe-page.v1",
+  "repo": "adapt-ai-systems/kimi-k3.1-pro-exlr8-tessera",
+  "model_name": "Kimi K3.1 Pro",
+  "lab": "Moonshot",
+  "track": "experimental",
+  "subtitle": "Experimental Tessera recipe for Kimi-K3.1-Pro EXLR8 k1p5 across 6x NVIDIA DGX Spark (TP=6 over RoCE) with DSpark drafter.",
+  "base_model": "kindlingai/Kimi-K3.1-Pro-exlr8-k1p5",
+  "recipes": [
+    {
+      "id": "kimi-k3.1-pro-exlr8-tessera--dgx-spark-6x",
+      "repo": "adapt-ai-systems/kimi-k3.1-pro-exlr8-tessera",
+      "folder": "dgx-spark-6x",
+      "model_name": "Kimi K3.1 Pro",
+      "variant_label": "k1p5",
+      "title": "Kimi K3.1 Pro k1p5",
+      "lab": "Moonshot",
+      "track": "experimental",
+      "engine": "Tessera",
+      "hardware": "6x DGX Spark",
+      "hardware_group": "dgx-spark",
+      "nodes": 6,
+      "summary": "Experimental EXLR8 k1p5 across 6x DGX Spark (TP=6, MXFP8 dense, INT4 head), 458K INT4 KV, 128K ctx, DSpark drafter.",
+      "capabilities": [
+        "thinking",
+        "tools"
+      ],
+      "updated_at": "2026-12-09",
+      "min_tesserax": "0.6.7",
+      "tested_engine": "tesserax 0.6.7",
+      "hf_pin": "kindlingai/Kimi-K3.1-Pro-exlr8-k1p5@84b2e312cd722750104c1730ec89d468ef56760b",
+      "hf_url": "https://huggingface.co/kindlingai/Kimi-K3.1-Pro-exlr8-k1p5",
+      "github_url": "https://github.com/adapt-ai-systems/kimi-k3.1-pro-exlr8-tessera/tree/main/dgx-spark-6x",
+      "repo_url": "https://github.com/adapt-ai-systems/kimi-k3.1-pro-exlr8-tessera",
+      "run_branch": "run/dgx-spark-6x",
+      "run_sha": "88d23230b9e6ad48ead90201aadbf6d3af3a96b7",
+      "run_cmd": "tesserax --recipe git+https://github.com/adapt-ai-systems/kimi-k3.1-pro-exlr8-tessera#88d23230b9e6ad48ead90201aadbf6d3af3a96b7 serve --rank <0..5> --ranks 6 --peers \"$PEERS\" --verbs \"$VERBS\"",
+      "kpis": {
+        "decode_1x_tok_s": null,
+        "decode_1x_kind": null,
+        "decode_multi_tok_s": null,
+        "decode_multi_sessions": null,
+        "prefill_tok_s": null,
+        "prefill_ctx": null,
+        "max_context_tokens": 131072,
+        "peak_memory_gib": 110.82,
+        "total_memory_gib": 123.72,
+        "min_free_gib": 12.9
+      },
+      "details": {
+        "decode_breakdown": {
+          "code": null,
+          "prose": null,
+          "structured": null,
+          "json": null
+        },
+        "concurrency": [],
+        "prefill": [],
+        "kv_pool_tokens": 458752,
+        "kv_dtype": "int4",
+        "slots": 4,
+        "needle_128k_pass": null,
+        "quality_v2_pct": null,
+        "tool_eval_score": null,
+        "realmark": null,
+        "businessmark": null
+      }
+    }
+  ]
+}
